@@ -1,0 +1,36 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34511.84
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseForge.Clicker.Domain", "src\PulseForge.Clicker.Domain\PulseForge.Clicker.Domain.csproj", "{2AAE7989-9B79-4F67-9CA0-6BCE11A9F5AA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseForge.Clicker.Application", "src\PulseForge.Clicker.Application\PulseForge.Clicker.Application.csproj", "{39EF30AD-042B-4ECF-AE87-F2A157EC7675}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseForge.Clicker.Infrastructure", "src\PulseForge.Clicker.Infrastructure\PulseForge.Clicker.Infrastructure.csproj", "{B95C5E5B-5E7E-40E0-BA3E-C6295A4DD63A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PulseForge.Clicker.UI", "src\PulseForge.Clicker.UI\PulseForge.Clicker.UI.csproj", "{4EA49353-2A6D-43DA-8163-04426B0D30EC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2AAE7989-9B79-4F67-9CA0-6BCE11A9F5AA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2AAE7989-9B79-4F67-9CA0-6BCE11A9F5AA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2AAE7989-9B79-4F67-9CA0-6BCE11A9F5AA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2AAE7989-9B79-4F67-9CA0-6BCE11A9F5AA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39EF30AD-042B-4ECF-AE87-F2A157EC7675}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39EF30AD-042B-4ECF-AE87-F2A157EC7675}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39EF30AD-042B-4ECF-AE87-F2A157EC7675}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39EF30AD-042B-4ECF-AE87-F2A157EC7675}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B95C5E5B-5E7E-40E0-BA3E-C6295A4DD63A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B95C5E5B-5E7E-40E0-BA3E-C6295A4DD63A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B95C5E5B-5E7E-40E0-BA3E-C6295A4DD63A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B95C5E5B-5E7E-40E0-BA3E-C6295A4DD63A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4EA49353-2A6D-43DA-8163-04426B0D30EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4EA49353-2A6D-43DA-8163-04426B0D30EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4EA49353-2A6D-43DA-8163-04426B0D30EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4EA49353-2A6D-43DA-8163-04426B0D30EC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

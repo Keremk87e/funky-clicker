@@ -1,0 +1,112 @@
+<Window x:Class="PulseForge.Clicker.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="PulseForge Clicker"
+        Height="760" Width="1200"
+        Background="{StaticResource Brush.Window}">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{StaticResource Brush.Panel}" Padding="12" CornerRadius="10">
+            <DockPanel>
+                <TextBlock Text="PulseForge" FontSize="20" FontWeight="Bold" Foreground="{StaticResource Brush.Accent}" Margin="0,0,0,8" DockPanel.Dock="Top"/>
+                <TextBlock Text="Profiles" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <ListBox ItemsSource="{Binding Profiles}" SelectedItem="{Binding SelectedProfile}" DisplayMemberPath="Name" Height="220"/>
+                <StackPanel Margin="0,10,0,0">
+                    <Button Style="{StaticResource AppButton}" Content="New Profile" Command="{Binding NewProfileCommand}"/>
+                    <Button Style="{StaticResource AppButton}" Content="Duplicate" Command="{Binding DuplicateProfileCommand}"/>
+                    <Button Style="{StaticResource AppButton}" Content="Delete" Command="{Binding DeleteProfileCommand}"/>
+                </StackPanel>
+                <TextBlock Text="Patterns" FontWeight="SemiBold" Margin="0,14,0,8"/>
+                <ListBox ItemsSource="{Binding Patterns}" DisplayMemberPath="Name" Height="120"/>
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Background="{StaticResource Brush.Panel}" Padding="12" CornerRadius="10" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="220"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Session Control" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Status, StringFormat=Status: {0}}" Margin="0,4,0,0" Foreground="{StaticResource Brush.Accent}"/>
+                            <TextBlock Text="{Binding Diagnostics}" TextWrapping="Wrap" Opacity="0.85"/>
+                        </StackPanel>
+                        <UniformGrid Grid.Column="1" Columns="2" Rows="2" Margin="10,0,0,0">
+                            <Button Style="{StaticResource AppButton}" Content="Start" Command="{Binding StartCommand}"/>
+                            <Button Style="{StaticResource AppButton}" Content="Stop" Command="{Binding StopCommand}"/>
+                            <Button Style="{StaticResource AppButton}" Content="Pause" Command="{Binding PauseCommand}"/>
+                            <Button Style="{StaticResource AppButton}" Content="Resume" Command="{Binding ResumeCommand}"/>
+                        </UniformGrid>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource Brush.Panel}" Padding="12" CornerRadius="10" Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,8,0">
+                            <TextBlock Text="Click Mode" FontWeight="SemiBold"/>
+                            <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedProfile.Configuration.Button}">
+                                <ComboBoxItem Content="Left" Tag="Left"/>
+                                <ComboBoxItem Content="Right" Tag="Right"/>
+                            </ComboBox>
+                            <TextBlock Text="Timing Mode" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                            <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedProfile.Configuration.TimingMode}">
+                                <ComboBoxItem Content="Fixed CPS" Tag="FixedCps"/>
+                                <ComboBoxItem Content="Range CPS" Tag="RangeCps"/>
+                                <ComboBoxItem Content="Interval (ms)" Tag="IntervalMs"/>
+                            </ComboBox>
+                            <TextBlock Text="Fixed CPS" Margin="0,8,0,0"/>
+                            <TextBox Text="{Binding SelectedProfile.Configuration.FixedCps}"/>
+                            <TextBlock Text="Min/Max CPS" Margin="0,8,0,0"/>
+                            <StackPanel Orientation="Horizontal"><TextBox Width="80" Text="{Binding SelectedProfile.Configuration.MinCps}"/><TextBox Width="80" Margin="8,0,0,0" Text="{Binding SelectedProfile.Configuration.MaxCps}"/></StackPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Delays & Limits" FontWeight="SemiBold"/>
+                            <TextBlock Text="Startup ms"/><TextBox Text="{Binding SelectedProfile.Configuration.StartupDelayMs}"/>
+                            <TextBlock Text="Cooldown ms"/><TextBox Text="{Binding SelectedProfile.Configuration.CooldownDelayMs}"/>
+                            <CheckBox Content="Double Click" IsChecked="{Binding SelectedProfile.Configuration.DoubleClick}"/>
+                            <CheckBox Content="Click Limit" IsChecked="{Binding SelectedProfile.Configuration.ClickLimitEnabled}"/>
+                            <TextBox Text="{Binding SelectedProfile.Configuration.ClickLimit}"/>
+                            <CheckBox Content="Runtime Limit" IsChecked="{Binding SelectedProfile.Configuration.RuntimeLimitEnabled}"/>
+                            <TextBox Text="{Binding SelectedProfile.Configuration.RuntimeLimitSeconds}"/>
+                            <Button Style="{StaticResource AppButton}" Content="Save Profile" Command="{Binding SaveProfileCommand}" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Background="{StaticResource Brush.Panel}" Padding="12" CornerRadius="10">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Audio" FontWeight="SemiBold"/>
+                            <CheckBox Content="Enable sound" IsChecked="{Binding SelectedProfile.Configuration.Audio.Enabled}"/>
+                            <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding SelectedProfile.Configuration.Audio.Mode}">
+                                <ComboBoxItem Content="Off" Tag="Off"/>
+                                <ComboBoxItem Content="BuiltIn" Tag="BuiltIn"/>
+                                <ComboBoxItem Content="Local Files" Tag="LocalFiles"/>
+                                <ComboBoxItem Content="Random Pool" Tag="PoolRandom"/>
+                            </ComboBox>
+                            <TextBlock Text="Volume %"/><TextBox Text="{Binding SelectedProfile.Configuration.Audio.VolumePercent}"/>
+                            <Button Style="{StaticResource AppButton}" Content="Test Playback" Command="{Binding TestSoundCommand}" Margin="0,10,0,0"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Telemetry" FontWeight="SemiBold"/>
+                            <TextBlock Text="{Binding Statistics.ClickCount, StringFormat=Clicks: {0}}"/>
+                            <TextBlock Text="{Binding Statistics.AverageCps, StringFormat=Avg CPS: {0:F2}}"/>
+                            <TextBlock Text="{Binding Statistics.Runtime, StringFormat=Runtime: {0}}"/>
+                            <TextBlock Text="Diagnostics logs are written to app data logs folder." TextWrapping="Wrap" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
